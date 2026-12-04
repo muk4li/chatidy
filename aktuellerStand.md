@@ -12,6 +12,8 @@
 
 ## Protokoll
 
+- 2026-12-04: Lean-Governance: selektiver Kontext und Pflege nur betroffener Quellen; fünf ausdrücklich abgeschlossene Aufgaben (EXP-001, DATA-001, IMP-001, DELIV-001, CGPT-001) auf Status und unveränderliche Nachweislinks gekürzt. Offene Kriterien, Datenschutz- und Testgates unverändert. Keine App-/Betriebsänderung.
+
 - 2026-11-22: Nachweis nach Merge von PR #57 und erfolgreicher `main`-CI 44958269781 in der Dokumentation konsolidiert; keine Live-Abnahme.
 
 - 2026-11-21: DEPLOY-001 implementiert und lokal synthetisch geprüft; Runbook,
