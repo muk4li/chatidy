@@ -1,5 +1,7 @@
 # Operatives Backlog
 
+Aufgabenbezogen lesen. Abgeschlossene Details liegen unveränderlich in der verlinkten Git-Historie; offene Akzeptanz- und Echttest-Gates bleiben vollständig hier.
+
 Aktueller Stand (2026-11-22): L2 (#52/#53), UX-F-001–F-009 (#54–#56) und DEPLOY-001 (#57) auf `main`; [neun erfolgreiche CI-Jobs](https://github.com/muk4li/chatidy/actions/runs/44958269781). Reale authentik-/Caddy-/Zwei-Konten-Tests, Backup/Restore und Betriebsfreigabe bleiben offen.
 
 ## REAL-001 – Manueller Echttest durch Nutzer
@@ -22,37 +24,15 @@ Aktueller Stand (2026-11-22): L2 (#52/#53), UX-F-001–F-009 (#54–#56) und DEP
 
 ## EXP-001 – Offizielle Segmentarchive erkennen
 - Priorität: P0; Status: Abgeschlossen – implementiert und unter Linux/Windows getestet (CI 43561857600).
-- Komponenten: Importer, Archivinventar, Jobvorschau. Abhängigkeiten: keine.
-- [x] conversations.json und numerisch sortierte conversations-NNN.json auswählen.
-- [x] Fehlende/doppelte/beschädigte erforderliche Segmente kontrolliert ablehnen.
-- [x] Metadaten, DAT, HTML, Manifeste und unbekannte Extras separat inventarisieren.
-- [x] Zusatzdateien weder ausführen noch ungeprüft als Chats parsen.
-- Akzeptanz: ein gemeinsamer Batch für 000–007 unabhängig von ZIP-Reihenfolge.
-  Interne Lücken werden erkannt; fehlende Endsegmente ohne validiertes Manifest
-  bleiben eine ausdrücklich dokumentierte Grenze.
-- Tests: klassische/segmentierte/Extractor-Archive, Extras, Lücken, CRC/JSON,
-  Größenlimits, Mehrdeutigkeit und doppelte Konversations-IDs.
+- [Historische Aufgaben- und Testdetails](https://github.com/muk4li/chatidy/blob/dd4f0fe476836d4a5ef958bbbd76af90d03becaa/TASKS.md#exp-001--offizielle-segmentarchive-erkennen).
 
 ## DATA-001 – Nachrichtenidentität pro Gespräch
 - Priorität: P0; Status: Abgeschlossen – implementiert und unter Linux/Windows getestet (CI 43561857600).
-- Komponenten: SQLite, Migrationen, upsert, Details/Export, FTS5. Abhängigkeiten: keine.
-- [x] Globale Kollisionsursache synthetisch reproduzieren.
-- [x] Bestehende IDs/Metadaten/Reihenfolge verlustfrei per Migration erhalten.
-- [x] Gleiche ID in verschiedenen Chats erlauben, doppelte IDs im selben Chat ablehnen.
-- Akzeptanz: kein fremder Chat wird überschrieben; Einzeldatei danach Gesamt-ZIP ist idempotent.
-- Tests: Migration von Schema 3, Rollback, FKs, FTS, Tags/Review/Ordner und Reimport.
+- [Historische Aufgaben- und Testdetails](https://github.com/muk4li/chatidy/blob/dd4f0fe476836d4a5ef958bbbd76af90d03becaa/TASKS.md#data-001--nachrichtenidentität-pro-gespräch).
 
 ## IMP-001 – Vorschau, Bestätigung und Batch-Konflikte
 - Priorität: P0; Status: Abgeschlossen – implementiert, HTTP-/Browsertest und Linux-/Windows-CI erfolgreich (43561857600).
-- Komponenten: Jobs, HTTP, UI. Abhängigkeiten: EXP-001, DATA-001.
-- [x] Analyse/Staging von Änderungen an der Hauptbibliothek trennen.
-- [x] Inventar, Gesprächszahl, Konfliktklassen, Warnungen und grobe Speicherprognose zeigen.
-- [x] Eine Bestätigung pro Batch; keine globale Fehler-ignorieren-Option.
-- [x] Identische/neuere vollständige Chats sicher behandeln; ältere oder abweichende
-  Chats nur nach eindeutiger klassenbezogener Wahl unverändert lassen oder abbrechen.
-- Akzeptanz: ohne Bestätigung kein Chatimport; atomarer Batch mit Wiederaufnahme.
-- Tests: HTTP/Browser, Vorschau ohne Bibliotheksänderung, Konfliktentscheidung,
-  Abbruch/Wiederaufnahme, parallele Bibliotheksänderung, Windows/Linux-CI.
+- [Historische Aufgaben- und Testdetails](https://github.com/muk4li/chatidy/blob/dd4f0fe476836d4a5ef958bbbd76af90d03becaa/TASKS.md#imp-001--vorschau-bestätigung-und-batch-konflikte).
 
 ## META-001 – Noch unbekannte offizielle Zusatzschemas
 - Priorität: P1; Status: Teilweise implementiert (Manifest-Abgleich der Segmente).
@@ -125,12 +105,7 @@ Aktueller Stand (2026-11-22): L2 (#52/#53), UX-F-001–F-009 (#54–#56) und DEP
 
 ## DELIV-001 – PR und Merge der Exportkorrekturen
 - Priorität: P1; Status: Abgeschlossen – PR #6 auf main gemergt (Merge-Commit `81665a8`), am 2026-11-14 nachgeprüft.
-- Komponenten: GitHub/CI. Abhängigkeiten: EXP-001, DATA-001, IMP-001.
-- [x] Feature-Branch und sechs erfolgreiche CI-Jobs gegen die Implementierung.
-- [x] Tatsächlich erstellten PR und ggf. Merge bestätigen; keine Erfolgsaussage ohne Nachweis.
-- Akzeptanz: PR gegen aktuellen main, grüne CI, geklärte Risiken, kein Force-Push.
-- Tests: Commit-/Branch-Zuordnung und CI-Matrix prüfen. Manueller PR-Link:
-  https://github.com/muk4li/chatidy/pull/new/feature/segmented-export-preview
+- [Historische Aufgaben- und Testdetails](https://github.com/muk4li/chatidy/blob/dd4f0fe476836d4a5ef958bbbd76af90d03becaa/TASKS.md#deliv-001--pr-und-merge-der-exportkorrekturen).
 
 ## PROV-001 – Anbieterneutrale Importbasis
 - Priorität: P2; Status: Implementiert (Backend); UI-Teil nach PROV-002 verschoben. Verifikation: aktuellerStand.md.
@@ -168,16 +143,7 @@ Aktueller Stand (2026-11-22): L2 (#52/#53), UX-F-001–F-009 (#54–#56) und DEP
 
 ## CGPT-001 – Denk- und Reasoning-Nachrichten im ChatGPT-Import lesbar machen
 - Priorität: P2; Status: Abgeschlossen – PR #17 gemergt; Sichtprüfung mit echtem Export durch Nutzer bestanden (2026-11-20).
-- Komponenten: Leseansicht (`web/reading.js`, `web/app.js`). Abhängigkeiten: keine; passt zu E11.
-- [x] `thoughts`/`reasoning_recap` als eingeklappter Block („💭 Nachgedacht für …“ mit Schritten) statt
-  „[Nicht-textueller Inhalt]“; aufeinanderfolgende `thoughts` + `reasoning_recap` werden ein Block.
-- [x] Nur Darstellung: gespeicherter Inhalt, Volltextsuche, Themencluster und Reimport-Identität unverändert;
-  Rohdaten weiter unter „Metadaten“. Kein Neuimport nötig.
-- [x] Nachtrag: Nachrichtenzahlen (Liste, Kopfzeile, Verlauf, Statistik) zählen nur lesbare Nachrichten;
-  Denk-/Werkzeugknoten (`[Nicht-textueller Inhalt]`) nicht mehr. Gespeicherte Daten unverändert.
-- Grenze: der Platzhalter bleibt im Suchindex (→ SEARCH-001).
-- Akzeptanz: bestehende Bibliotheken ohne Neuimport korrekt dargestellt (Darstellung aus Metadaten), kein Datenverlust.
-- Tests: synthetische Knoten je `content_type`, Reimport-Identität unverändert, DOM-Test.
+- [Historische Aufgaben- und Testdetails](https://github.com/muk4li/chatidy/blob/dd4f0fe476836d4a5ef958bbbd76af90d03becaa/TASKS.md#cgpt-001--denk--und-reasoning-nachrichten-im-chatgpt-import-lesbar-machen).
 
 ## SEARCH-001 – Platzhalter nicht in der Volltextsuche
 - Priorität: P2; Status: Implementiert. Abhängigkeiten: CGPT-001.

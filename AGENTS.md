@@ -25,8 +25,7 @@
 - Vor Push erneut main prüfen. Kein Force-Push, kein Überschreiben fremder
   Änderungen. PR gegen main; Merge nur bei grüner CI und geklärten Risiken.
   Blockierte API-/PR-Aktionen offen dokumentieren, nicht als erledigt darstellen.
-- README, aktuellerStand.md, ROADMAP.md und TASKS.md nach jedem abgeschlossenen
-  Schritt aktualisieren. Bericht: Ausgangscommit, Änderung, Tests, Datenschutz,
+- Statuskopf und relevante TASKS-Einträge lesen; historische Protokolle nur bei Bedarf. Bei Verhaltensänderungen `aktuellerStand.md` und `TASKS.md` im selben PR knapp nachführen: Kopf ersetzen, eine Protokollzeile, betroffene Aufgaben. README/ROADMAP nur ändern, wenn deren Aussagen betroffen sind; keine Doppelkopien oder zentrale Pflege lokaler Änderungen. Bericht: Ausgangscommit, Änderung, Tests, Datenschutz,
   Commit/Push/PR/CI/Merge und verbleibende Grenzen. Geplantes nicht als fertig markieren.
 
 # Übergreifende Architektur
@@ -34,8 +33,7 @@
 - [Centrality](https://github.com/muk4li/centrality) besitzt die Gesamtarchitektur,
   die globale Reihenfolge und die Verträge zwischen den Repositories. Bei Änderungen
   mit Wirkung auf andere Repos (Hub-Anbindung, Remote-Auth, Netzwerkbindung, Packaging,
-  Deployment) zuerst dessen `docs/START-HERE.md`, `DECISIONS.md` und `CURRENT-STATE.md`
-  lesen. Code, Tests und die Regeln dieser Datei bleiben für Chatidy maßgeblich.
+  Deployment) die [Centrality-Leseweiche](https://github.com/muk4li/centrality/blob/main/docs/START-HERE.md) nutzen und betroffene Entscheidungen/Verträge lesen. Bei Risiko/Widerspruch Kontext erweitern; lokale Aufgaben brauchen keinen Vollscan. Code, Tests und die Regeln dieser Datei bleiben für Chatidy maßgeblich.
 - Ist Centrality nicht erreichbar, die Lücke melden und keine grenzverändernden
   Entscheidungen treffen. Keine privaten Centrality-Inhalte in dieses öffentliche
   Repository kopieren.
