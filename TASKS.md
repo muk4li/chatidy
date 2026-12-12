@@ -205,6 +205,8 @@ Aktueller Stand (2026-11-22): L2 (#52/#53), UX-F-001–F-009 (#54–#56) und DEP
 [Einzelheiten und Akzeptanz](docs/ux-f001-f009.md).
 
 ## DEPLOY-001 – OIDC-/Container-Integration vorbereiten
+
+Betreiber-Teilbericht 2026-12-12: Quellarchiv für geplante Aktualisierung bereitgestellt; exakte Release-Revision, Build/Cutover und Live-Abnahme weiterhin offen.
 - Priorität: P1; Status: implementiert und lokal synthetisch getestet; echte Betreiberabnahme offen.
 - Ausgangspunkt: main `d84dc45`; Abhängigkeit: integrierte AUTH-007 bis AUTH-023.
 - [x] Expliziter Container-Listener nur mit Auth/HTTPS-Origin/Proxy-Vertrauensliste.

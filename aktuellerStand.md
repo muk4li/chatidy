@@ -2,6 +2,8 @@
 
 ## Stand
 
+**Betreiber-Teilbericht 2026-12-12:** Eine kontrollierte Container-Integrationsinstanz lief laut Betreiber zuletzt am 11.12.; der genaue Live-Commit ist nicht nachgewiesen. Ein neuer Git-Quellstand wurde zur Release-Vorbereitung bereitgestellt, aber Build/Cutover und echte Auth-/Restore-Abnahme sind nicht bestätigt. Keine öffentliche Freigabe und keine neue CI-Aussage.
+
 **Stand:** 2026-11-22 · **Basis:** `main` [`6b42f842`](https://github.com/muk4li/chatidy/commit/6b42f8428fc94671fb6986220ff36c860873115c), einschließlich [PR #57](https://github.com/muk4li/chatidy/pull/57) (DEPLOY-001).
 
 - **Implementiert auf main:** L2-/UX-Funktionen sowie explizite OIDC-Einschreibung, RS256/JWKS, PKCE, eigene Sitzungen, getrennte SQLite-/Jobbibliotheken (Schema 8), geschützte API-Routen und kontrollierte Offline-Eigentümermigration. Der lokale Loopback-Modus bleibt erhalten. Für den Container: HTTPS-Proxy-Gate, Secret-Datei, RP-Logout-Navigation, Liveness und Nicht-Root-Docker-/Compose ohne Host-Ports.
@@ -11,6 +13,8 @@
 - **Nächster technischer Gate:** Integrationsabnahme aus [docs/authentik-container-test.md](docs/authentik-container-test.md) auf dem echten Zielsystem durch den Betreiber. Kein Deployment durch diese Doku-Synchronisierung.
 
 ## Protokoll
+
+- 2026-12-12: Betreiber meldet bereitgestelltes Quellarchiv für geplante Aktualisierung. Bestand und SQLite-Daten erhalten; kein neuer Release oder Test bestätigt.
 
 - 2026-12-04: Lean-Governance: selektiver Kontext und Pflege nur betroffener Quellen; fünf ausdrücklich abgeschlossene Aufgaben (EXP-001, DATA-001, IMP-001, DELIV-001, CGPT-001) auf Status und unveränderliche Nachweislinks gekürzt. Offene Kriterien, Datenschutz- und Testgates unverändert. Keine App-/Betriebsänderung.
 
